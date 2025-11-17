@@ -1,0 +1,18 @@
+:root {
+    --bg: #f7f2eb;
+    --text: #133b3a;
+    --card: #ffffff99;
+}
+
+.dark {
+    --bg: #0f171a;
+    --text: #d7fbe9;
+    --card: rgba(255,255,255,0.12);
+}
+
+/* Загальне оформлення */
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s ease;
+}

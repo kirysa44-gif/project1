@@ -1,0 +1,192 @@
+/* ===== Контейнер (фон як на головній) ===== */
+.profile-wrapper {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 20px 20px 40px;
+    background: linear-gradient(145deg, #f7f2e9, #eee3d5);
+    border-radius: 22px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Заголовки */
+.profile-header h1 {
+    font-size: 46px;
+    font-weight: 800;
+    color: #184f3d;
+    margin-bottom: 6px;
+}
+
+/* Основна сітка */
+.profile-container {
+    margin-top: 25px;
+    display: flex;
+    gap: 30px;
+}
+
+/* === Форма === */
+.profile-form {
+    flex: 2;
+    background: rgba(255,255,255,0.60);
+    backdrop-filter: blur(16px);
+
+    padding: 26px;
+    border-radius: 20px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+
+    display: grid;
+    grid-template-columns: 0.4fr 0.4fr;
+    gap: 52px;
+    min-width: 0;
+}
+
+/* група інпутів */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* однакова висота для всіх інпутів */
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 2px solid #e4ece7;
+    background: rgba(255,255,255,0.9);
+    font-size: 15px;
+    transition: 0.25s ease, transform 0.15s ease;
+}
+
+/* Ховер анімація */
+.form-group input:hover,
+.form-group select:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(43,169,122,0.25);
+    border-color: #2ba97a;
+}
+
+/* Фокус */
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2ba97a;
+    box-shadow: 0 0 10px rgba(43,169,122,0.35);
+    outline: none;
+}
+
+/* Кнопка */
+.profile-save-btn {
+    grid-column: 1 / -1;
+    justify-self: end;
+    padding: 12px 30px;
+    height: 48px;
+
+    border-radius: 15px;
+    background: #2ba97a;
+    color: white;
+    border: none;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+    box-shadow: 0 6px 16px rgba(43,169,122,.35);
+}
+
+.profile-save-btn:hover {
+    background: #238c66;
+    transform: translateY(-2px);
+}
+
+/* === Права панель: Огляд === */
+.profile-summary {
+    flex: 1;
+    padding: 28px 26px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.58);
+    backdrop-filter: blur(16px);
+
+    box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+    min-height: 300px;
+}
+
+.profile-summary h3 {
+    margin-bottom: 16px;
+}
+
+.value {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.hint {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Анімація появи */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.profile-photo-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.profile-photo-wrapper {
+    position: relative;
+    width: 140px;
+    height: 140px;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #ffffffaa;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    backdrop-filter: blur(6px);
+}
+
+/* Кнопка завантаження */
+.photo-upload-btn {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: #2ba97a;
+    color: #fff;
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.25s;
+    box-shadow: 0 6px 16px rgba(43,169,122,.35);
+}
+
+.photo-upload-btn:hover {
+    background: #238c66;
+}
+.photo-delete-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #d64545;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.photo-delete-btn:hover {
+    background: #b63636;
+}

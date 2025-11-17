@@ -1,0 +1,220 @@
+/* Обгортка всього дашборду */
+.dashboard-shell {
+    display: flex;
+    width: 100%;
+}
+
+/* Головний контент – зсувається вправо, щоб меню не залазило */
+.dashboard-main {
+    width: 100%;
+    min-height: 100vh;
+    padding: 2rem;
+    transition: margin-left 0.3s ease;
+}
+
+/* Коли меню відкрите (повна ширина) */
+.dashboard-shell.sidebar-open .dashboard-main {
+    margin-left: 250px;
+}
+
+/* Коли меню згорнуте (лише іконки) */
+.dashboard-shell.sidebar-collapsed .dashboard-main {
+    margin-left: 90px;
+}
+
+/* ==========================
+   SIDEBAR (скляний)
+   ========================== */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+
+    width: 250px;
+    padding: 20px 18px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    /* скляний ефект */
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(55px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+    border-right: 1px solid rgba(255, 255, 255, 0.55);
+
+    z-index: 1000;
+    transition: width 0.3s ease;
+}
+
+/* згорнуте меню – тільки іконки */
+.sidebar.collapsed {
+    width: 90px;
+}
+
+/* Кнопка відкриття/закриття */
+.sidebar-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-bottom: 18px;
+}
+
+.sidebar-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* Логотип */
+.sidebar-logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1f4c3a;
+    margin-bottom: 22px;
+}
+
+/* При згорнутому – ховаємо текст логотипу */
+.sidebar.collapsed .sidebar-logo span {
+    display: none;
+}
+
+/* Меню */
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Плавний виїзд пунктів */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    text-decoration: none;
+
+    font-size: 0.98rem;
+    font-weight: 500;
+
+    color: #1f1f1f;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease,
+    color 0.2s ease, border-color 0.2s ease;
+}
+
+/* when collapsed – тільки іконка */
+.sidebar.collapsed .sidebar-link span {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-link {
+    justify-content: center;
+}
+
+/* Hover */
+.sidebar-link:hover {
+    background: rgba(217, 243, 229, 0.95);
+    border-color: #78c49b;
+    color: #205b3e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Активний пункт */
+.sidebar-link.active {
+    background: #2c6f63;
+    color: #ffffff;
+    border-color: #2c6f63;
+}
+
+/* Іконки */
+.sidebar-link svg {
+    font-size: 1.1rem;
+}
+
+/* Logout */
+.sidebar-logout {
+    margin-top: 24px;
+    padding: 12px;
+    width: 100%;
+    border-radius: 14px;
+    border: none;
+
+    background: #ffe1e1;
+    color: #a32020;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 4px 14px rgba(255, 0, 0, 0.12);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sidebar-logout:hover {
+    background: #ffcccc;
+    box-shadow: 0 6px 18px rgba(255, 0, 0, 0.18);
+    transform: translateY(-1px);
+}
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+    margin-top: 10px;
+}
+
+.sidebar-avatar {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ffffffaa;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.sidebar-username {
+    font-size: 16px;
+    font-weight: 600;
+    color: #184f3d;
+}
+
+/* коли меню згорнуте */
+.sidebar.collapsed .sidebar-user {
+    justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-username {
+    display: none;
+}
+.sidebar-avatar-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 15px auto 20px;
+}
+
+.sidebar-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ffffffaa;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}

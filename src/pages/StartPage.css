@@ -1,0 +1,82 @@
+/* Загальний фон */
+.start-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F2EEE8; /* пастельний фон */
+    padding: 20px;
+}
+
+/* Контейнер */
+.start-box {
+    background: #FFFFFFCC;
+    backdrop-filter: blur(12px);
+    padding: 40px 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    text-align: center;
+}
+
+/* Заголовок */
+.title {
+    font-size: 44px;
+    color: #0A2A28;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+/* Слоган */
+.subtitle {
+    font-size: 16px;
+    color: #3E5752;
+    margin-bottom: 30px;
+}
+
+/* Кнопки */
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Основа кнопок */
+.btn {
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 18px;
+    display: block;
+    transition: 0.2s;
+}
+
+/* Темно-зелена кнопка */
+.btn-dark {
+    background: #0A2A28;
+    color: white;
+}
+
+.btn-dark:hover {
+    background: #3E5752;
+}
+
+/* Оливкова */
+.btn-green {
+    background: #8CA58F;
+    color: #fff;
+}
+
+.btn-green:hover {
+    background: #6F8972;
+}
+
+/* Біла кнопка */
+.btn-light {
+    background: #D7D0C2;
+    color: #0A2A28;
+}
+
+.btn-light:hover {
+    background: #C8C0B3;
+}
