@@ -1,3 +1,4 @@
+// src/services/api.js
 import axios from "axios";
 
 const API = axios.create({
@@ -6,19 +7,21 @@ const API = axios.create({
 
 // --- РЕЄСТРАЦІЯ ---
 export const registerUser = (data) =>
-    API.post("/register", data);
+    // !!! КРИТИЧНО: Повертаємо user з об'єкта відповіді !!!
+    API.post("/register", data).then(res => res.data.user);
+
 
 // --- ЛОГІН ---
 export const loginUser = (email, password) =>
-    API.post("/login", { email, password });
+    // !!! КРИТИЧНО: Повертаємо user з об'єкта відповіді !!!
+    API.post("/login", { email, password }).then(res => res.data.user);
 
+
+// --- ОНОВЛЕННЯ ПРОФІЛЮ (для ProfilePage) ---
+export const saveProfile = (data) => {
+    return API.post("/profile/save", data);
+};
 
 // --- ОТРИМАННЯ КОРИСТУВАЧА ---
 export const getUser = (email) =>
     API.get(`/user/${email}`).then(res => res.data);
-
-// --- ЗБЕРЕЖЕННЯ ТЕСТУ (тимчасово заглушка) ---
-export const saveUser = async (data) => {
-    console.log("DEBUG saveUser:", data);
-    return { data: { ok: true } };
-};

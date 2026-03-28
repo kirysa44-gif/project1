@@ -1,0 +1,75 @@
+/* src/styles/dark-theme.css - Темна тема */
+[data-theme="dark"] {
+    --bg-main: #1a1a1a;
+    --bg-soft: #2d2d2d;
+    --card-bg: #2d2d2d;
+    --accent: #4aa880;
+    --accent-soft: #6bb89a;
+    --accent-dark: #2f6f64;
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --danger: #ff6b6b;
+}
+
+[data-theme="dark"] body {
+    background: linear-gradient(180deg, #1a1a1a, #2d2d2d);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .top-nav {
+    background: rgba(45, 45, 45, 0.9);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .sidebar {
+    background: rgba(45, 45, 45, 0.8);
+    border-right-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .progress-page,
+[data-theme="dark"] .nutrition-page,
+[data-theme="dark"] .settings-page {
+    background: linear-gradient(180deg, #1a1a1a, #2d2d2d);
+}
+
+[data-theme="dark"] .calendar-container,
+[data-theme="dark"] .water-tracker-container,
+[data-theme="dark"] .achievements-board-container,
+[data-theme="dark"] .settings-section {
+    background: rgba(45, 45, 45, 0.7);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .food-card,
+[data-theme="dark"] .meal-section,
+[data-theme="dark"] .day-plan-card {
+    background: rgba(45, 45, 45, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+    background: rgba(26, 26, 26, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .top-nav-link {
+    color: var(--text-main);
+    background: rgba(45, 45, 45, 0.5);
+}
+
+[data-theme="dark"] .sidebar-link {
+    color: var(--text-main);
+    background: rgba(45, 45, 45, 0.6);
+}
+
+[data-theme="dark"] .sidebar-link:hover {
+    background: rgba(74, 168, 128, 0.2);
+}
+
+[data-theme="dark"] .sidebar-link.active {
+    background: linear-gradient(135deg, #2f6f64, #4aa880);
+}
+

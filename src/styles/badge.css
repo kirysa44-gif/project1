@@ -1,0 +1,94 @@
+/* src/styles/badge.css */
+.badge-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.badge-card.unlocked {
+    border: 2px solid #2ba97a;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.badge-card.locked {
+    opacity: 0.6;
+    filter: grayscale(0.5);
+}
+
+.badge-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.badge-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(43, 169, 122, 0.1);
+    border-radius: 50%;
+    border: 3px solid rgba(43, 169, 122, 0.2);
+}
+
+.badge-card.unlocked .badge-icon {
+    background: rgba(43, 169, 122, 0.2);
+    border-color: #2ba97a;
+    animation: pulse 2s infinite;
+}
+
+.badge-content {
+    flex: 1;
+}
+
+.badge-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin: 0 0 0.5rem 0;
+}
+
+.badge-description {
+    font-size: 0.95rem;
+    color: #6b7a74;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.badge-lock-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+}
+
+.badge-lock-overlay span {
+    font-size: 2rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+

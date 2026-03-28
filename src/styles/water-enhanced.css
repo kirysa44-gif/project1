@@ -1,0 +1,417 @@
+/* src/styles/water-enhanced.css - Покращені стилі гідратації */
+
+.water-tracker-container {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    animation: fadeInUp 0.7s ease-out;
+}
+
+.water-tracker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.water-tracker-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin: 0;
+}
+
+.water-goal-settings {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.water-goal-input {
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    border: 2px solid #e4ece7;
+    background: white;
+    color: #1b3a2f;
+    font-size: 0.95rem;
+    width: 120px;
+}
+
+.water-goal-hint {
+    font-size: 0.9rem;
+    color: #6b7a74;
+    font-weight: 600;
+}
+
+.water-visual {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.water-bottle-container {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.water-bottle-container.celebrating {
+    animation: celebrate 0.6s ease-out;
+}
+
+@keyframes celebrate {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    50% {
+        transform: scale(1.15) rotate(-5deg);
+    }
+    75% {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+.water-bottle {
+    width: 120px;
+    height: 300px;
+    position: relative;
+    margin: 0 auto;
+}
+
+.water-bottle-top {
+    width: 60px;
+    height: 20px;
+    background: #3b82f6;
+    border-radius: 8px 8px 0 0;
+    margin: 0 auto;
+    border: 3px solid #1b3a2f;
+    border-bottom: none;
+}
+
+.water-bottle-body {
+    width: 100px;
+    height: 280px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 3px solid #1b3a2f;
+    border-radius: 0 0 20px 20px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.water-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(180deg, #3b82f6, #60a5fa);
+    transition: height 0.5s ease-out;
+    border-radius: 0 0 17px 17px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 1rem;
+}
+
+.water-fill-wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0.5) 50%,
+        rgba(255, 255, 255, 0.3) 100%
+    );
+    animation: wave 2s infinite;
+}
+
+@keyframes wave {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(10px);
+    }
+}
+
+.water-bottle-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.water-fill-amount {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.water-fill-goal {
+    display: block;
+    font-size: 0.9rem;
+    color: #6b7a74;
+    font-weight: 600;
+}
+
+.water-celebration {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    animation: bounceIn 0.5s ease-out;
+    z-index: 20;
+}
+
+.celebration-emoji {
+    display: block;
+    font-size: 3rem;
+    animation: bounce 1s infinite;
+}
+
+.celebration-text {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #2ba97a;
+    margin-top: 0.5rem;
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px) scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.water-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+}
+
+.water-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(43, 169, 122, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(43, 169, 122, 0.2);
+}
+
+.water-stat-label {
+    font-size: 0.9rem;
+    color: #6b7a74;
+    font-weight: 600;
+}
+
+.water-stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2ba97a;
+}
+
+.water-progress-bar-container {
+    margin-bottom: 2rem;
+}
+
+.water-progress-bar {
+    width: 100%;
+    height: 16px;
+    background: #e4ece7;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.water-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2f6f64, #4aa880);
+    border-radius: 999px;
+    transition: width 0.5s ease-out;
+    box-shadow: 0 2px 8px rgba(43, 169, 122, 0.4);
+}
+
+.water-progress-text {
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1b3a2f;
+}
+
+.water-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.water-btn {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border: 2px solid #2ba97a;
+    background: white;
+    color: #2ba97a;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.water-btn:hover {
+    background: #2ba97a;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(43, 169, 122, 0.3);
+}
+
+.water-btn.reset {
+    border-color: #e0564a;
+    color: #e0564a;
+}
+
+.water-btn.reset:hover {
+    background: #e0564a;
+    color: white;
+}
+
+.water-btn.change-goal {
+    grid-column: 1 / -1;
+    border-color: #3b82f6;
+    color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.water-btn.change-goal:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+.water-history {
+    margin-top: 2rem;
+}
+
+.water-history-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 1rem;
+}
+
+.water-history-chart {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.5rem;
+    height: 200px;
+    padding: 1rem;
+    background: rgba(43, 169, 122, 0.05);
+    border-radius: 12px;
+}
+
+.water-history-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    height: 100%;
+}
+
+.water-history-bar-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.water-history-bar {
+    width: 100%;
+    background: #e4ece7;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.3s ease;
+    min-height: 10px;
+}
+
+.water-history-bar[style*="height: 0%"] {
+    background: #e4ece7;
+}
+
+.water-history-bar[style*="height"]:not([style*="height: 0%"]) {
+    background: linear-gradient(180deg, #3b82f6, #60a5fa);
+}
+
+.water-history-label {
+    font-size: 0.75rem;
+    color: #6b7a74;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.water-history-amount {
+    font-size: 0.85rem;
+    color: #1b3a2f;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .water-tracker-container {
+        padding: 1.5rem;
+    }
+
+    .water-visual {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .water-bottle {
+        width: 100px;
+        height: 250px;
+    }
+
+    .water-bottle-body {
+        width: 80px;
+        height: 230px;
+    }
+
+    .water-buttons-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .water-history-chart {
+        height: 150px;
+    }
+}
+

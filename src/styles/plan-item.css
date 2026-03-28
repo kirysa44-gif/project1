@@ -1,0 +1,94 @@
+/* src/styles/plan-item.css */
+.plan-item {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.plan-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.plan-item.completed {
+    border-color: #2ba97a;
+    background: rgba(43, 169, 122, 0.1);
+}
+
+.plan-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.plan-item-day {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin: 0;
+}
+
+.plan-item-checkbox {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid #e4ece7;
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.plan-item-checkbox:hover {
+    border-color: #2ba97a;
+    transform: scale(1.1);
+}
+
+.plan-item-checkbox.checked {
+    background: #2ba97a;
+    border-color: #2ba97a;
+    box-shadow: 0 4px 12px rgba(43, 169, 122, 0.4);
+}
+
+.plan-item-workout {
+    font-size: 1.1rem;
+    color: #6b7a74;
+    margin: 0 0 0.5rem 0;
+}
+
+.plan-item-success {
+    margin-top: 0.75rem;
+    padding: 0.5rem 1rem;
+    background: rgba(43, 169, 122, 0.15);
+    border-radius: 12px;
+    text-align: center;
+    animation: slideIn 0.3s ease-out;
+}
+
+.plan-item-success span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2ba97a;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+

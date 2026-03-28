@@ -30,14 +30,30 @@ db.connect((err) => {
 app.post("/register", (req, res) => {
     const { name, email, password } = req.body;
 
-    const sql = "INSERT INTO users (name, email, password) VALUES (?, ?, ?)";
+    // 1. Вставка користувача
+    const insertSql = "INSERT INTO users (name, email, password) VALUES (?, ?, ?)";
 
-    db.query(sql, [name, email, password], (err) => {
+    db.query(insertSql, [name, email, password], (err, result) => {
         if (err) {
             console.error(err);
+            // Помилка 1062 - Duplicate entry for unique key (email)
+            if (err.code === 'ER_DUP_ENTRY') {
+                return res.status(409).json({ error: "Email already exists" });
+            }
             return res.status(500).json({ error: "DB error" });
         }
-        res.json({ message: "OK" });
+
+        const newUserId = result.insertId;
+
+        // 2. Отримання повного об'єкта користувача (з id, level, defaults)
+        const selectSql = "SELECT * FROM users WHERE id = ?";
+        db.query(selectSql, [newUserId], (selectErr, selectResults) => {
+            if (selectErr || selectResults.length === 0) {
+                return res.status(500).json({ error: "Registration failed, could not retrieve user" });
+            }
+            // ПОВЕРТАЄМО ПОВНИЙ ОБ'ЄКТ (КРИТИЧНО для фронтенду)
+            res.json({ message: "OK", user: selectResults[0] });
+        });
     });
 });
 
@@ -54,7 +70,41 @@ app.post("/login", (req, res) => {
             return res.status(401).json({ error: "Invalid credentials" });
         }
 
+        // ПОВЕРТАЄМО ПОВНИЙ ОБ'ЄКТ КОРИСТУВАЧА
         res.json({ message: "OK", user: results[0] });
+    });
+});
+
+// ------------------ ОНОВЛЕННЯ ПРОФІЛЮ --------------------
+// Маршрут для збереження всіх редагованих полів з форми профілю
+app.post("/profile/save", (req, res) => {
+    const { id, name, age, height, weight, goal } = req.body;
+
+    if (!id) {
+        return res.status(400).json({ error: "User ID is required" });
+    }
+
+    const sql = `
+        UPDATE users 
+        SET name = ?, age = ?, height = ?, weight = ?, goal = ?
+        WHERE id = ?
+    `;
+
+    // Виконуємо запит на оновлення
+    db.query(sql, [name, age, height, weight, goal, id], (err, result) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).json({ error: "DB update failed" });
+        }
+
+        // Після оновлення, отримуємо оновлений об'єкт для повернення на фронтенд
+        const selectSql = "SELECT * FROM users WHERE id = ?";
+        db.query(selectSql, [id], (selectErr, selectResults) => {
+            if (selectErr || selectResults.length === 0) {
+                return res.json({ message: "OK, but retrieval failed" });
+            }
+            res.json({ message: "OK", user: selectResults[0] });
+        });
     });
 });
 

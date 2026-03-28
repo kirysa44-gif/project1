@@ -1,22 +1,20 @@
 // src/components/Achievements/Badge.jsx
 import React from 'react';
+import '../../styles/badge.css';
 
-const Badge = ({ user }) => {
-    const points = user?.points ?? 0;
-
+const Badge = ({ badge }) => {
     return (
-        <div
-            style={{
-                display: 'inline-block',
-                padding: '0.5rem 1rem',
-                borderRadius: '999px',
-                background: '#fff3cd',
-                color: '#7c5c00',
-                fontWeight: 600,
-                fontSize: '0.9rem',
-            }}
-        >
-            Очки: {points}
+        <div className={`badge-card ${badge.unlocked ? 'unlocked' : 'locked'}`}>
+            <div className="badge-icon">{badge.icon}</div>
+            <div className="badge-content">
+                <h3 className="badge-title">{badge.title}</h3>
+                <p className="badge-description">{badge.description}</p>
+            </div>
+            {!badge.unlocked && (
+                <div className="badge-lock-overlay">
+                    <span>🔒</span>
+                </div>
+            )}
         </div>
     );
 };

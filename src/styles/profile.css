@@ -1,3 +1,5 @@
+/* src/styles/profile.css */
+
 /* ===== Контейнер (фон як на головній) ===== */
 .profile-wrapper {
     max-width: 1100px;
@@ -14,133 +16,22 @@
     font-weight: 800;
     color: #184f3d;
     margin-bottom: 6px;
+    text-align: center;
 }
 
-/* Основна сітка */
-.profile-container {
-    margin-top: 25px;
-    display: flex;
-    gap: 30px;
-}
 
-/* === Форма === */
-.profile-form {
-    flex: 2;
-    background: rgba(255,255,255,0.60);
-    backdrop-filter: blur(16px);
-
-    padding: 26px;
-    border-radius: 20px;
-    box-shadow: 0 10px 26px rgba(0,0,0,0.08);
-
-    display: grid;
-    grid-template-columns: 0.4fr 0.4fr;
-    gap: 52px;
-    min-width: 0;
-}
-
-/* група інпутів */
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
-
-/* однакова висота для всіх інпутів */
-.form-group input,
-.form-group select {
-    width: 100%;
-    height: 48px;
-    padding: 0 14px;
-    border-radius: 14px;
-    border: 2px solid #e4ece7;
-    background: rgba(255,255,255,0.9);
-    font-size: 15px;
-    transition: 0.25s ease, transform 0.15s ease;
-}
-
-/* Ховер анімація */
-.form-group input:hover,
-.form-group select:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 12px rgba(43,169,122,0.25);
-    border-color: #2ba97a;
-}
-
-/* Фокус */
-.form-group input:focus,
-.form-group select:focus {
-    border-color: #2ba97a;
-    box-shadow: 0 0 10px rgba(43,169,122,0.35);
-    outline: none;
-}
-
-/* Кнопка */
-.profile-save-btn {
-    grid-column: 1 / -1;
-    justify-self: end;
-    padding: 12px 30px;
-    height: 48px;
-
-    border-radius: 15px;
-    background: #2ba97a;
-    color: white;
-    border: none;
-
-    font-size: 16px;
-    font-weight: 700;
-
-    cursor: pointer;
-    transition: 0.25s ease;
-    box-shadow: 0 6px 16px rgba(43,169,122,.35);
-}
-
-.profile-save-btn:hover {
-    background: #238c66;
-    transform: translateY(-2px);
-}
-
-/* === Права панель: Огляд === */
-.profile-summary {
-    flex: 1;
-    padding: 28px 26px;
-    border-radius: 20px;
-
-    background: rgba(255,255,255,0.58);
-    backdrop-filter: blur(16px);
-
-    box-shadow: 0 10px 26px rgba(0,0,0,0.08);
-    min-height: 300px;
-}
-
-.profile-summary h3 {
-    margin-bottom: 16px;
-}
-
-.value {
-    font-size: 20px;
-    font-weight: 700;
-}
-
-.hint {
-    font-size: 14px;
-    color: #777;
-}
-
-/* Анімація появи */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
+/* === ФОТО СЕКЦІЯ === */
 .profile-photo-section {
     display: flex;
     justify-content: center;
-    margin-bottom: 25px;
+    margin: 0;
 }
 
+/* ЗМЕНШЕННЯ ФОТО */
 .profile-photo-wrapper {
     position: relative;
-    width: 140px;
-    height: 140px;
+    width: 90px;
+    height: 90px;
 }
 
 .profile-photo {
@@ -149,44 +40,395 @@
     object-fit: cover;
     border-radius: 50%;
     border: 4px solid #ffffffaa;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
     backdrop-filter: blur(6px);
 }
 
-/* Кнопка завантаження */
+/* Кнопки фото */
 .photo-upload-btn {
     position: absolute;
-    bottom: -10px;
+    bottom: -8px;
     left: 50%;
     transform: translateX(-50%);
-
     background: #2ba97a;
     color: #fff;
-    padding: 6px 14px;
-    font-size: 13px;
-    border-radius: 14px;
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 12px;
     cursor: pointer;
+    box-shadow: 0 4px 12px rgba(43,169,122,.35);
     transition: 0.25s;
-    box-shadow: 0 6px 16px rgba(43,169,122,.35);
 }
 
 .photo-upload-btn:hover {
     background: #238c66;
 }
+
 .photo-delete-btn {
     position: absolute;
-    top: -10px;
-    right: -10px;
+    top: -8px;
+    right: -8px;
     background: #d64545;
     color: white;
     border: none;
     border-radius: 50px;
-    padding: 6px 12px;
-    font-size: 12px;
+    padding: 4px 8px;
+    font-size: 10px;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: 0.25s;
 }
 
 .photo-delete-btn:hover {
     background: #b63636;
+}
+
+
+/* --- ОСНОВНА СІТКА (ФОРМА + ОГЛЯД) --- */
+.profile-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    /* Форма (1.6fr) | Огляд (1fr) */
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 30px;
+    margin-top: 15px;
+}
+
+
+/* === ФОРМА (ПОВЕРНЕННЯ 2x2 СІТКИ) === */
+.profile-form {
+    background: rgba(255, 255, 255, 0.60);
+    backdrop-filter: blur(16px);
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 52px;
+    min-width: 0;
+}
+
+/* === ВЕРХНІЙ БЛОК: ФОТО + ІМ'Я === */
+.form-top-block {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    grid-column: 1 / -1; /* Завжди повна ширина */
+    margin-bottom: 5px;
+}
+
+/* Поле імені: робимо вужчим, щоб відповідало іншим полям */
+.form-group.name-field {
+    flex-grow: 1;
+    max-width: 250px;
+    margin-bottom: -15px;
+}
+/* Переміщення поля Ім'я */
+.form-group.name-field label {
+    padding-left: 40px;
+}
+.form-group.name-field input {
+    margin-left: 40px;
+}
+
+/* група інпутів */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- ЗАСТОСУВАННЯ МЕНШОЇ ШИРИНИ ДО ВСІХ ПОЛІВ --- */
+.form-group:not(.name-field) {
+    max-width: 250px; /* РЕГУЛЮВАННЯ: Обмежена ширина всіх полів */
+    justify-self: start;
+}
+
+/* Клас для поля, яке займає повну ширину (Головна ціль) */
+.form-group.full-width {
+    grid-column: 1 / -1;
+    max-width: 100%;
+}
+
+/* Спеціальний стиль для поля 'Головна ціль' у сітці */
+.profile-form > .form-group:nth-child(8) { /* Це восьма група у формі, яка є Головною ціллю */
+    max-width: 250px; /* <<<< РЕГУЛЮВАННЯ: Обмеження ширини Головної цілі */
+    grid-column: 2 / 3; /* Розміщуємо його у другому стовпчику */
+    justify-self: start;
+}
+
+
+/* Стилі для інпутів та select */
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 2px solid #e4ece7;
+    background: rgba(255,255,255,0.9);
+    font-size: 15px;
+    transition: 0.25s ease, transform 0.15s ease;
+}
+
+/* СТИЛЬ ДЛЯ ВИМКНЕНИХ (DISABLED) ПОЛІВ */
+.form-group input:disabled {
+    background: #e4ece7;
+    color: #6d8076;
+    cursor: default;
+    box-shadow: none;
+    transform: none;
+    opacity: 0.8;
+}
+
+/* ПОВЕРНУТО ПІДСВІЧУВАННЯ ПРИ НАВЕДЕННІ */
+.form-group input:hover:not(:disabled),
+.form-group select:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(43,169,122,0.25);
+    border-color: #2ba97a;
+}
+.form-group input:focus:not(:disabled),
+.form-group select:focus {
+    border-color: #2ba97a;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(43,169,122,0.35);
+    outline: none;
+}
+
+
+/* Кнопка "Зберегти" */
+.profile-save-btn {
+    grid-column: 1 / -1;
+    justify-self: end; /* <<<< ЗМІНА: Зсуваємо кнопку праворуч */
+    padding: 12px 30px;
+    height: 48px;
+    border-radius: 15px;
+    background: #2ba97a;
+    color: white;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease, transform 0.15s ease;
+    box-shadow: 0 6px 16px rgba(43,169,122,.35);
+    margin-top: 15px;
+}
+
+.profile-save-btn:hover {
+    background: #238c66;
+    transform: translateY(-2px);
+}
+
+
+/* === Права панель: ШВИДКИЙ ОГЛЯД (АКЦЕНТНИЙ ДИЗАЙН) === */
+.profile-summary {
+    padding: 24px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.58);
+    backdrop-filter: blur(16px);
+
+    /* НОВА РАМКА: Акцентна тінь + м'яка рамка */
+    border: 2px solid #e1d6c9;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+
+    /* Збереження стилів */
+    border: none;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+/* Заголовок огляду */
+.profile-summary h3 {
+    display: inline-block;
+    font-size: 1.1rem;
+    padding: 4px 10px;
+    margin: 0 0 15px 0;
+    background: #2ba97a;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 8px rgba(43,169,122,0.3);
+}
+
+/* Сітка для карток ІМТ і Ціль */
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+@media (max-width: 768px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Окрема картка в огляді */
+.profile-summary-card {
+    background: #fdfaf7;
+    border: 1px solid #d3e2d6;
+    border-left: 6px solid #2ba97a;
+    border-radius: 12px;
+    padding: 14px 18px;
+    transition: 0.2s ease-out;
+}
+
+/* Акцентна картка (наприклад, для Цілі) */
+.profile-summary-card.primary-card {
+    border-left: 6px solid #ff7f00;
+}
+
+.profile-summary-card:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+
+.summary-label {
+    font-size: 0.85rem;
+    color: #6d8076;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.summary-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #184f3d;
+    margin: 5px 0 2px;
+    line-height: 1.2;
+}
+
+.summary-hint {
+    font-size: 0.9rem;
+    color: #8c9c93;
+    margin: 0;
+}
+
+/* Секція дій профілю */
+.profile-actions-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #e4ece7;
+}
+
+.profile-action-btn {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: 2px solid #e4ece7;
+    background: white;
+    color: #1b3a2f;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-bottom: 0.75rem;
+}
+
+.profile-action-btn:hover {
+    border-color: #2ba97a;
+    background: rgba(43, 169, 122, 0.1);
+    color: #2ba97a;
+}
+
+.profile-action-btn.danger {
+    border-color: #e0564a;
+    color: #e0564a;
+}
+
+.profile-action-btn.danger:hover {
+    background: #e0564a;
+    color: white;
+}
+
+/* Досягнення в профілі */
+.profile-achievements-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #e4ece7;
+}
+
+.achievements-section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin: 0 0 1rem 0;
+}
+
+.achievements-icons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+.achievement-icon-btn {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid #e4ece7;
+    background: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.achievement-icon-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.achievement-icon-btn.unlocked {
+    border-color: #2ba97a;
+    background: rgba(43, 169, 122, 0.1);
+}
+
+.achievement-icon-btn.unlocked:hover {
+    border-color: #2ba97a;
+    box-shadow: 0 6px 16px rgba(43, 169, 122, 0.3);
+}
+
+.achievement-icon-btn.locked {
+    opacity: 0.5;
+    filter: grayscale(100%);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    display: block;
+}
+
+.achievement-check {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #2ba97a;
+    color: white;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(43, 169, 122, 0.4);
+}
+
+@media (max-width: 768px) {
+    .achievements-icons-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+    }
+
+    .achievement-icon {
+        font-size: 1.5rem;
+    }
 }

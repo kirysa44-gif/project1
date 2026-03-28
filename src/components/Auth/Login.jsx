@@ -1,3 +1,5 @@
+// src/components/Auth/Login.jsx - ПОВНИЙ ВИПРАВЛЕНИЙ КОД
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginUser } from "../../services/api";
@@ -15,14 +17,21 @@ export default function Login() {
         setError("");
 
         try {
-            const user = await loginUser(email, password);
+            // loginUser тепер повертає ЧИСТИЙ об'єкт користувача (з id)
+            const userObject = await loginUser(email, password);
 
-            localStorage.setItem("userData", JSON.stringify(user));
+            // Зберігаємо чистий об'єкт у LocalStorage
+            localStorage.setItem("userData", JSON.stringify(userObject));
+
+            // Видаляємо прапорець реєстрації (якщо він був)
             localStorage.removeItem("justRegistered");
+
+            // Перенаправляємо на головну сторінку
             navigate("/home");
 
-
         } catch (err) {
+            console.error("Помилка входу:", err);
+            // Загальне повідомлення про помилку для користувача
             setError("Невірний логін або пароль");
         }
     }

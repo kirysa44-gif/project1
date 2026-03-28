@@ -1,0 +1,130 @@
+/* src/styles/topnav.css */
+.top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    z-index: 999;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.top-nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.top-nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2f6f64;
+    letter-spacing: -0.5px;
+}
+
+.top-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+}
+
+.top-nav-xp {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.2rem;
+    padding: 0.5rem 1rem;
+    background: rgba(43, 169, 122, 0.1);
+    border-radius: 10px;
+}
+
+.top-nav-level {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7a74;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.top-nav-xp-amount {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #2ba97a;
+}
+
+.top-nav-icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(43, 169, 122, 0.1);
+    color: #2ba97a;
+    font-size: 1.1rem;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.top-nav-icon-btn:hover {
+    background: #2ba97a;
+    color: white;
+    transform: scale(1.1);
+}
+
+.top-nav-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #2ba97a;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.top-nav-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(43, 169, 122, 0.3);
+}
+
+.top-nav-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .top-nav {
+        height: 56px;
+    }
+
+    .top-nav-container {
+        padding: 0 1rem;
+    }
+
+    .top-nav-logo {
+        font-size: 1.3rem;
+    }
+
+    .top-nav-xp {
+        display: none;
+    }
+
+    .top-nav-icon-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .top-nav-avatar {
+        width: 36px;
+        height: 36px;
+    }
+}

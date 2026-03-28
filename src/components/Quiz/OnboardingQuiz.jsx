@@ -1,8 +1,14 @@
+// src/components/Quiz/OnboardingQuiz.jsx - ПОВНИЙ КОД З ВИПРАВЛЕННЯМ ІМПОРТУ
+
 import React, { useState, useMemo } from "react";
+
 import { useNavigate } from "react-router-dom";
-import { saveUser } from "../../services/api";
+import { saveProfile } from "../../services/api"; // <<<< ВИПРАВЛЕНО: Імпорт saveProfile
+// import { saveUser } from "../../services/api"; // <<<< СТАРИЙ, НЕПРАВИЛЬНИЙ ІМПОРТ
+
 
 const TOTAL_STEPS = 9;
+
 
 function OnboardingQuiz() {
     const navigate = useNavigate();
@@ -15,10 +21,10 @@ function OnboardingQuiz() {
         gender: "",
         height: "",
         weight: "",
-        goal: "",          // lose_weight | gain_muscle | keep_fit | tone
+        goal: "",           // lose_weight | gain_muscle | keep_fit | tone
         targetWeight: "",
-        activity: "",      // low | medium | high
-        timeOfDay: "",     // morning | day | evening
+        activity: "",       // low | medium | high
+        timeOfDay: "",      // morning | day | evening
         workoutsPerWeek: "" // 1-2 / 3-4 / 5+
     });
 
@@ -26,7 +32,7 @@ function OnboardingQuiz() {
         setForm((prev) => ({ ...prev, [field]: value }));
     };
 
-    // ---- BMI + час до цілі ----
+    // ---- BMI + час до цілі (логіка useMemo без змін) ----
     const { bmi, bmiLabel, kgToLose, weeksToGoal } = useMemo(() => {
         const h = Number(form.height);
         const w = Number(form.weight);
@@ -60,7 +66,7 @@ function OnboardingQuiz() {
         };
     }, [form]);
 
-    // ---- Валідація кроків ----
+    // ---- Валідація кроків (логіка isStepValid без змін) ----
     const isStepValid = (currentStep) => {
         switch (currentStep) {
             case 1:
@@ -105,7 +111,11 @@ function OnboardingQuiz() {
 
     const handleFinish = async () => {
         // формуємо payload для бекенда
+        const storedUser = JSON.parse(localStorage.getItem("userData")) || {}; // Отримуємо ID
+
         const payload = {
+            // Обов'язково додаємо ID для бекенду (для маршруту /profile/save)
+            id: storedUser.id,
             name: form.name,
             age: form.age ? Number(form.age) : null,
             gender: form.gender || null,
@@ -125,24 +135,24 @@ function OnboardingQuiz() {
             weeksToGoal
         };
 
-        // Зберігаємо локально
+        try {
+            // !!! ВИПРАВЛЕНО: Виклик saveProfile !!!
+            await saveProfile(payload);
+
+        } catch (err) {
+            console.error("Помилка збереження профілю:", err);
+            // Ігноруємо помилку, щоб користувач міг продовжити (або показуємо повідомлення)
+        }
+
+        // 1. Зберігаємо локально всі дані квізу
         localStorage.setItem("quizProfile", JSON.stringify(payload));
         localStorage.setItem("quizCompleted", "true");
         localStorage.removeItem("justRegistered");
 
-        try {
-            await saveUser(payload);
-        } catch (err) {
-            console.error("Помилка збереження профілю:", err);
-        }
-
-        const stored = localStorage.getItem("userData");
-        if (stored) {
-            const baseUser = JSON.parse(stored);
-            localStorage.setItem(
-                "userData",
-                JSON.stringify({ ...baseUser, ...payload })
-            );
+        // 2. Оновлюємо userData (зберігаючи старі дані авторизації та об'єднуючи нові)
+        if (storedUser.id) {
+            const updatedUserData = { ...storedUser, ...payload };
+            localStorage.setItem("userData", JSON.stringify(updatedUserData));
         }
 
         navigate("/home");
@@ -150,7 +160,7 @@ function OnboardingQuiz() {
 
     const progress = (step / TOTAL_STEPS) * 100;
 
-    // ---- Рендер 1 кроку ----
+    // ---- Рендер кроків (без змін) ----
     const renderStep = () => {
         switch (step) {
             case 1:
@@ -497,19 +507,21 @@ function OnboardingQuiz() {
 
                         <div className="quiz-summary-grid">
                             <div className="quiz-summary-card">
-                                <span className="quiz-summary-label">
+                                <span className="summary-label">
                                     ІМТ
                                 </span>
                                 <p className="quiz-summary-main">
-                                    {bmi ? bmi : "—"}
+                                    {bmi ?
+                                        bmi : "—"}
                                 </p>
                                 <p className="quiz-summary-sub">
-                                    {bmiLabel || "Потрібно більше даних"}
+                                    {bmiLabel
+                                        || "Потрібно більше даних"}
                                 </p>
                             </div>
 
                             <div className="quiz-summary-card">
-                                <span className="quiz-summary-label">
+                                <span className="summary-label">
                                     Ціль
                                 </span>
                                 <p className="quiz-summary-main">
@@ -521,22 +533,25 @@ function OnboardingQuiz() {
                                         "Підтримка форми"}
                                     {form.goal === "tone" &&
                                         "Тонус та енергія"}
-                                    {!form.goal && "Не вказано"}
+                                    {!form.goal
+                                        && "Не вказано"}
                                 </p>
-                                {kgToLose && weeksToGoal && (
-                                    <p className="quiz-summary-sub">
-                                        -{kgToLose} кг ≈ {weeksToGoal} тижнів
-                                    </p>
-                                )}
+                                {kgToLose
+                                    && weeksToGoal && (
+                                        <p className="quiz-summary-sub">
+                                            -{kgToLose}кг ≈ {weeksToGoal} тижнів
+                                        </p>
+                                    )}
                             </div>
 
                             <div className="quiz-summary-card wide">
-                                <span className="quiz-summary-label">
+                                <span className="summary-label">
                                     Рекомендація
                                 </span>
                                 <p className="quiz-summary-sub">
                                     Почнемо з м’якого старту під ваш графік.
-                                    Поступові зміни працюють краще за жорсткі
+                                    Поступові зміни працюють
+                                    краще за жорсткі
                                     дієти. Ви завжди зможете коригувати план у
                                     FitTogether.
                                 </p>
@@ -552,7 +567,7 @@ function OnboardingQuiz() {
             <div className="quiz-card">
                 <div className="quiz-header">
                     <p className="quiz-step-text">
-                        Крок {step} з {TOTAL_STEPS}
+                        Крок {step}з {TOTAL_STEPS}
                     </p>
                     <div className="quiz-progress-bar">
                         <div
@@ -574,30 +589,34 @@ function OnboardingQuiz() {
                         Назад
                     </button>
 
-                    {step < TOTAL_STEPS && (
-                        <button
-                            type="button"
-                            className="quiz-btn primary"
-                            onClick={handleNext}
-                            disabled={!isStepValid(step)}
-                        >
-                            Далі
-                        </button>
-                    )}
+                    {step < TOTAL_STEPS
+                        && (
+                            <button
+                                type="button"
+                                className="quiz-btn primary"
+                                onClick={handleNext}
+                                disabled={!isStepValid(step)}
+                            >
+                                Далі
+                            </button>
+                        )}
 
-                    {step === TOTAL_STEPS && (
-                        <button
-                            type="button"
-                            className="quiz-btn primary"
-                            onClick={handleFinish}
-                        >
-                            Завершити опитування
-                        </button>
-                    )}
+                    {step === TOTAL_STEPS
+                        && (
+                            <button
+                                type="button"
+                                className="quiz-btn primary"
+                                onClick={handleFinish}
+                            >
+                                Завершити опитування
+                            </button>
+                        )}
                 </div>
             </div>
         </div>
     );
+
 }
+
 
 export default OnboardingQuiz;

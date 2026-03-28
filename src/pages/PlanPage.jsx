@@ -1,24 +1,68 @@
-import React from "react";
-import DashboardLayout from "../components/Layout/DashboardLayout";
+import React, { useState, useEffect } from "react";
 import PlanItem from "../components/Plan/PlanItem";
 import ProgressChart from "../components/Plan/ProgressChart";
+import "../styles/plan.css";
 
 export default function PlanPage() {
-    return (
-        <DashboardLayout>
-            <h1>Мій план тренувань</h1>
+    const [user, setUser] = useState(null);
+    const [currentWeek, setCurrentWeek] = useState(1);
 
-            <ProgressChart />
+    useEffect(() => {
+        try {
+            const stored = localStorage.getItem("userData");
+            if (stored) {
+                setUser(JSON.parse(stored));
+            }
+        } catch (e) {
+            console.error(e);
+        }
+    }, []);
+
+    const weekDays = [
+        { day: "Понеділок", workout: "Груди + Кардіо", completed: false },
+        { day: "Вівторок", workout: "Ноги", completed: false },
+        { day: "Середа", workout: "Спина", completed: false },
+        { day: "Четвер", workout: "Плечі", completed: false },
+        { day: "П'ятниця", workout: "Руки", completed: false },
+        { day: "Субота", workout: "Кардіо", completed: false },
+        { day: "Неділя", workout: "Відпочинок", completed: false },
+    ];
+
+    return (
+        <main className="plan-page">
+            <div className="plan-header">
+                <h1 className="plan-title">Мій план тренувань</h1>
+                <div className="week-selector">
+                    <button
+                        className="week-btn"
+                        onClick={() => setCurrentWeek(Math.max(1, currentWeek - 1))}
+                        disabled={currentWeek === 1}
+                    >
+                        ←
+                    </button>
+                    <span className="week-label">Тиждень {currentWeek}</span>
+                    <button
+                        className="week-btn"
+                        onClick={() => setCurrentWeek(currentWeek + 1)}
+                    >
+                        →
+                    </button>
+                </div>
+            </div>
+
+            <ProgressChart user={user} />
 
             <div className="plan-list">
-                <PlanItem day="Понеділок" workout="Груди + Кардіо" />
-                <PlanItem day="Вівторок" workout="Ноги" />
-                <PlanItem day="Середа" workout="Спина" />
-                <PlanItem day="Четвер" workout="Плечі" />
-                <PlanItem day="П’ятниця" workout="Руки" />
-                <PlanItem day="Субота" workout="Кардіо" />
-                <PlanItem day="Неділя" workout="Відпочинок" />
+                {weekDays.map((item, index) => (
+                    <PlanItem
+                        key={index}
+                        day={item.day}
+                        workout={item.workout}
+                        completed={item.completed}
+                        week={currentWeek}
+                    />
+                ))}
             </div>
-        </DashboardLayout>
+        </main>
     );
 }

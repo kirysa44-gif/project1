@@ -1,0 +1,583 @@
+/* src/styles/workouts.css - Додаткові стилі для тренувань */
+
+/* Сторінка тренувань */
+.workouts-page {
+    padding: 2rem;
+    background: linear-gradient(180deg, #f6f1e9, #efe7dd);
+    min-height: calc(100vh - 60px);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.workouts-header {
+    margin-bottom: 2rem;
+    animation: slideDown 0.7s ease-out;
+}
+
+.workouts-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 0.5rem;
+}
+
+.workouts-subtitle {
+    font-size: 1.15rem;
+    color: #6b7a74;
+    margin: 0;
+}
+
+.workouts-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.workouts-empty {
+    text-align: center;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    color: #6b7a74;
+    font-size: 1.1rem;
+}
+
+/* Таби типів вправ */
+.workouts-tabs {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.workout-tab {
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    border: 2px solid #e4ece7;
+    background: white;
+    color: #1b3a2f;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.workout-tab:hover {
+    border-color: #2ba97a;
+    background: rgba(43, 169, 122, 0.1);
+    transform: translateY(-2px);
+}
+
+.workout-tab.active {
+    background: linear-gradient(135deg, #2f6f64, #4aa880);
+    color: white;
+    border-color: #2ba97a;
+    box-shadow: 0 4px 12px rgba(47, 111, 100, 0.3);
+}
+
+/* Фільтри */
+.workouts-filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 150px;
+}
+
+.filter-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6b7a74;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-select {
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    border: 2px solid #e4ece7;
+    background: white;
+    color: #1b3a2f;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filter-select:hover {
+    border-color: #2ba97a;
+    box-shadow: 0 2px 8px rgba(43, 169, 122, 0.15);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #2ba97a;
+    box-shadow: 0 0 0 3px rgba(43, 169, 122, 0.15);
+}
+
+@media (max-width: 768px) {
+    .workouts-page {
+        padding: 1rem;
+    }
+
+    .workouts-title {
+        font-size: 2rem;
+    }
+
+    .workouts-list {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+.seven-minute-page {
+    padding: 2rem;
+    background: linear-gradient(180deg, #f6f1e9, #efe7dd);
+    min-height: 100vh;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.seven-minute-header {
+    margin-bottom: 2rem;
+    animation: slideDown 0.7s ease-out;
+}
+
+.seven-minute-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 1rem;
+}
+
+.category-selector {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: 2px solid #e4ece7;
+    background: white;
+    color: #1b3a2f;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.category-btn:hover {
+    border-color: #2ba97a;
+    background: rgba(43, 169, 122, 0.1);
+}
+
+.category-btn.active {
+    background: linear-gradient(135deg, #2f6f64, #4aa880);
+    color: white;
+    border-color: #2ba97a;
+}
+
+.workout-session {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    animation: fadeInUp 0.7s ease-out;
+}
+
+.workout-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e4ece7;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.workout-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2f6f64, #4aa880);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.workout-exercise-display {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.exercise-icon-large {
+    font-size: 6rem;
+    margin-bottom: 1rem;
+}
+
+.exercise-name {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 0.5rem;
+}
+
+.exercise-counter {
+    font-size: 1.1rem;
+    color: #6b7a74;
+}
+
+.workout-timer {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.timer-circle {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 8px solid;
+    transition: all 0.3s ease;
+}
+
+.timer-circle.work {
+    border-color: #2ba97a;
+    background: rgba(43, 169, 122, 0.1);
+}
+
+.timer-circle.rest {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.timer-time {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    line-height: 1;
+}
+
+.timer-label {
+    font-size: 1.1rem;
+    color: #6b7a74;
+    margin-top: 0.5rem;
+}
+
+.workout-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.workout-btn {
+    padding: 1rem 2rem;
+    border-radius: 14px;
+    border: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.workout-btn.start {
+    background: linear-gradient(135deg, #2f6f64, #4aa880);
+    color: white;
+    box-shadow: 0 6px 20px rgba(47, 111, 100, 0.3);
+}
+
+.workout-btn.start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(47, 111, 100, 0.4);
+}
+
+.workout-btn.pause {
+    background: #fbbf24;
+    color: white;
+}
+
+.workout-btn.reset {
+    background: white;
+    color: #6b7a74;
+    border: 2px solid #e4ece7;
+}
+
+.workout-exercises-list {
+    margin-top: 2rem;
+}
+
+.workout-exercises-list h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 1rem;
+}
+
+.exercises-mini-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.exercise-mini-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    border: 2px solid #e4ece7;
+    transition: all 0.25s ease;
+}
+
+.exercise-mini-item.current {
+    border-color: #2ba97a;
+    background: rgba(43, 169, 122, 0.1);
+}
+
+.exercise-mini-item.completed {
+    opacity: 0.6;
+}
+
+.workout-completed {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    animation: fadeInUp 0.7s ease-out;
+}
+
+.completed-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+}
+
+.workout-completed h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 0.5rem;
+}
+
+.workout-completed p {
+    font-size: 1.2rem;
+    color: #6b7a74;
+    margin-bottom: 2rem;
+}
+
+/* Recovery Page */
+.recovery-page {
+    padding: 2rem;
+    background: linear-gradient(180deg, #f6f1e9, #efe7dd);
+    min-height: 100vh;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.recovery-page-header {
+    margin-bottom: 2rem;
+    animation: slideDown 0.7s ease-out;
+}
+
+.recovery-page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 0.5rem;
+}
+
+.recovery-page-subtitle {
+    font-size: 1.15rem;
+    color: #6b7a74;
+    margin: 0;
+}
+
+.recovery-activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.recovery-activity-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.recovery-activity-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.activity-icon-large {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.activity-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 0.5rem;
+}
+
+.activity-description {
+    font-size: 1rem;
+    color: #6b7a74;
+    margin-bottom: 1rem;
+}
+
+.activity-duration {
+    font-size: 1.1rem;
+    color: #2ba97a;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.activity-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.benefit-tag {
+    padding: 0.4rem 0.8rem;
+    background: rgba(43, 169, 122, 0.1);
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: #2ba97a;
+    font-weight: 600;
+}
+
+.activity-start-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: 2px solid #2ba97a;
+    background: white;
+    color: #2ba97a;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.activity-start-btn:hover {
+    background: #2ba97a;
+    color: white;
+}
+
+.activity-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.activity-modal {
+    background: white;
+    border-radius: 24px;
+    max-width: 500px;
+    width: 90%;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.activity-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.activity-modal-header h2 {
+    font-size: 1.8rem;
+    color: #1b3a2f;
+    margin: 0;
+}
+
+.activity-modal-header button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.1);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.activity-benefits-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.activity-benefits-list li {
+    padding: 0.5rem 0;
+    color: #1b3a2f;
+}
+
+.activity-start-modal-btn {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #2f6f64, #4aa880);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .seven-minute-page,
+    .recovery-page {
+        padding: 1rem;
+    }
+
+    .timer-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    .timer-time {
+        font-size: 3rem;
+    }
+
+    .recovery-activities-grid {
+        grid-template-columns: 1fr;
+    }
+}

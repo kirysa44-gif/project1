@@ -1,0 +1,191 @@
+/* src/styles/global.css - Глобальні стилі для уніфікації */
+
+/* Уніфіковані заголовки */
+.page-header {
+    margin-bottom: 2rem;
+    animation: slideDown 0.7s ease-out;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+.page-subtitle {
+    font-size: 1.15rem;
+    color: #6b7a74;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Уніфіковані контейнери */
+.page-container {
+    padding: 2rem;
+    background: linear-gradient(180deg, #f6f1e9, #efe7dd);
+    min-height: calc(100vh - 60px);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.content-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    animation: fadeInUp 0.7s ease-out;
+    margin-bottom: 2rem;
+}
+
+/* Уніфіковані кнопки */
+.btn-primary {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #2f6f64, #4aa880);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(47, 111, 100, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(47, 111, 100, 0.4);
+}
+
+.btn-secondary {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    border: 2px solid #e4ece7;
+    background: white;
+    color: #1b3a2f;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+    border-color: #2ba97a;
+    background: rgba(43, 169, 122, 0.1);
+    color: #2ba97a;
+}
+
+/* Уніфіковані форми */
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 2px solid #e4ece7;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 1rem;
+    color: #1b3a2f;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #2ba97a;
+    box-shadow: 0 0 0 3px rgba(43, 169, 122, 0.15);
+}
+
+.form-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1b3a2f;
+    margin-bottom: 0.75rem;
+}
+
+/* Уніфіковані відступи */
+.section-spacing {
+    margin-bottom: 2rem;
+}
+
+.card-spacing {
+    margin-bottom: 1.5rem;
+}
+
+/* Анімації */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивність */
+@media (max-width: 768px) {
+    .page-container {
+        padding: 1rem;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .page-subtitle {
+        font-size: 1rem;
+    }
+
+    .content-card {
+        padding: 1.5rem;
+    }
+}
+
+/* Вирівнювання контенту */
+.dashboard-main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+@media (max-width: 1200px) {
+    .dashboard-main {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+

@@ -1,0 +1,320 @@
+/* src/styles/achievements.css */
+.achievements-page {
+    padding: 2rem;
+    background: linear-gradient(180deg, #f6f1e9, #efe7dd);
+    min-height: 100vh;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.achievements-header {
+    margin-bottom: 2rem;
+    animation: slideDown 0.7s ease-out;
+}
+
+.achievements-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin-bottom: 0.5rem;
+}
+
+.achievements-subtitle {
+    font-size: 1.15rem;
+    color: #6b7a74;
+}
+
+.achievements-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 0.7s ease-out;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2ba97a;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.95rem;
+    color: #6b7a74;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Модальне вікно досягнення */
+.achievement-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: fadeIn 0.3s ease-out;
+    padding: 1rem;
+}
+
+.achievement-modal {
+    background: white;
+    border-radius: 24px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.achievement-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 2px solid #e4ece7;
+}
+
+.achievement-modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin: 0;
+}
+
+.achievement-modal-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.1);
+    color: #1b3a2f;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.achievement-modal-close:hover {
+    background: #e0564a;
+    color: white;
+    transform: scale(1.1);
+}
+
+.achievement-modal-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.achievement-modal-icon-large {
+    font-size: 5rem;
+    animation: bounceIn 0.5s ease-out;
+}
+
+.achievement-modal-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1b3a2f;
+    margin: 0;
+}
+
+.achievement-modal-description {
+    font-size: 1rem;
+    color: #6b7a74;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.achievement-modal-date {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: rgba(43, 169, 122, 0.1);
+    border-radius: 12px;
+    width: 100%;
+}
+
+.date-label {
+    font-size: 0.9rem;
+    color: #6b7a74;
+    font-weight: 600;
+}
+
+.date-value {
+    font-size: 1rem;
+    color: #1b3a2f;
+    font-weight: 600;
+}
+
+.achievement-modal-progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.achievement-progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e4ece7;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.achievement-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2ba97a, #4aa880);
+    border-radius: 999px;
+    transition: width 0.5s ease-out;
+}
+
+.achievement-progress-text {
+    font-size: 0.9rem;
+    color: #6b7a74;
+    font-weight: 600;
+}
+
+.achievement-modal-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, #2f6f64, #4aa880);
+    color: white;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.badge-icon {
+    font-size: 1.3rem;
+}
+
+.achievement-modal-footer {
+    padding: 1.5rem;
+    border-top: 2px solid #e4ece7;
+    display: flex;
+    justify-content: center;
+}
+
+.achievement-modal-btn {
+    padding: 0.75rem 2rem;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #2f6f64, #4aa880);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.achievement-modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(47, 111, 100, 0.4);
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .achievements-page {
+        padding: 1rem;
+    }
+
+    .achievements-title {
+        font-size: 2rem;
+    }
+
+    .achievements-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-modal {
+        max-width: 95%;
+    }
+
+    .achievement-modal-content {
+        padding: 1.5rem;
+    }
+
+    .achievement-modal-icon-large {
+        font-size: 4rem;
+    }
+}
+

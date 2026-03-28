@@ -1,3 +1,4 @@
+// src/components/Auth/Register.jsx
 import React, { useState } from "react";
 import { registerUser } from "../../services/api";
 import { useNavigate } from "react-router-dom";
@@ -24,10 +25,11 @@ function Register() {
         }
 
         try {
-            const user = await registerUser({ name, email, password });
+            // registerUser тепер повертає ЧИСТИЙ об'єкт користувача (з id)
+            const userObject = await registerUser({ name, email, password });
 
-            // ЗБЕРЕГТИ userData НОРМАЛЬНО !!!
-            localStorage.setItem("userData", JSON.stringify(user));
+            // Зберігаємо чистий об'єкт у LocalStorage
+            localStorage.setItem("userData", JSON.stringify(userObject));
 
             // Дозволити пройти тест
             localStorage.setItem("justRegistered", "true");
@@ -37,7 +39,12 @@ function Register() {
 
         } catch (err) {
             console.error(err);
-            setError("Помилка реєстрації. Спробуйте інший email");
+            // Перевірка на помилку дублювання email від бекенду
+            if (err.response && err.response.status === 409) {
+                setError("Користувач з таким email вже існує.");
+            } else {
+                setError("Помилка реєстрації. Спробуйте інший email");
+            }
         }
     };
 
